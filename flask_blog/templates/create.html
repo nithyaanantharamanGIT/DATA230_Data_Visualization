@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="post-content">
+        <h1 style="text-align: left; color: var(--text-primary); text-shadow: none; padding: 0; margin-bottom: 2rem;">
+            {% block title %} 
+                <i class="fas fa-pen-fancy"></i> Create a New Post 
+            {% endblock %}
+        </h1>
+        
+        <form method="post" id="createForm">
+            <div class="form-group">
+                <label for="title">
+                    <i class="fas fa-heading"></i> Post Title
+                </label>
+                <input 
+                    type="text" 
+                    name="title" 
+                    id="title"
+                    placeholder="Enter an engaging title for your post..." 
+                    class="form-control" 
+                    value="{{ request.form['title'] }}"
+                    required>
+            </div>
+            
+            <div class="form-group">
+                <label for="content">
+                    <i class="fas fa-align-left"></i> Post Content
+                </label>
+                <textarea 
+                    name="content" 
+                    id="content"
+                    placeholder="Share your thoughts, stories, or ideas here..."
+                    class="form-control" 
+                    rows="12"
+                    required>{{ request.form['content'] }}</textarea>
+                <small class="text-muted">
+                    <i class="fas fa-info-circle"></i> Write your content in plain text
+                </small>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Publish Post
+                </button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Form validation feedback
+        document.getElementById('createForm').addEventListener('submit', function(e) {
+            const title = document.getElementById('title').value.trim();
+            const content = document.getElementById('content').value.trim();
+            
+            if (!title || !content) {
+                e.preventDefault();
+                alert('Please fill in all fields!');
+            }
+        });
+
+        // Character counter for content
+        const contentArea = document.getElementById('content');
+        const counter = document.createElement('small');
+        counter.className = 'text-muted float-right';
+        contentArea.parentNode.appendChild(counter);
+        
+        function updateCounter() {
+            counter.textContent = contentArea.value.length + ' characters';
+        }
+        
+        contentArea.addEventListener('input', updateCounter);
+        updateCounter();
+    </script>
+{% endblock %}

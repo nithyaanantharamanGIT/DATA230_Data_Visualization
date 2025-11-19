@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="post-content">
+        <h2>
+            {% block title %} 
+                <i class="fas fa-file-alt"></i> {{ post['title'] }} 
+            {% endblock %}
+        </h2>
+        
+        <div class="mb-4">
+            <span class="badge badge-primary">
+                <i class="far fa-calendar-alt"></i> Published: {{ post['created'] }}
+            </span>
+        </div>
+        
+        <hr>
+        
+        <p>{{ post['content'] }}</p>
+        
+        <hr>
+        
+        <div class="mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <a href="{{ url_for('edit', id=post['id']) }}" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Edit Post
+            </a>
+        </div>
+    </div>
+{% endblock %}
